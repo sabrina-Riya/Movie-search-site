@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+  <%- include("./partials/header.ejs") %>
+  <body>
+    <h2>welcome to your movie site<h3> search here</h3>
+    <form action="/search" method="get">
+      <input type="text" placeholder="search here" name="q" required>
+      <br><button>Search</button>
+
+
+
+
+    </form>
+    <%-include("./partials/footer.ejs") %>
+  </body>
+</html>

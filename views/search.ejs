@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <%- include("./partials/header.ejs") %>
+  <body>
+    <h2>Search Results for "<%= query %>"</h2>
+
+    <% if (error) { %>
+      <p style="color:red;"><%= error %></p>
+    <% } %>
+
+    <% if (movies && movies.length > 0) { %>
+      <div id="movies-list" style="display:flex;flex-wrap:wrap;gap:20px;">
+        <% movies.forEach(movie => { %>
+          <div class="movie-item" style="border:1px solid #ccc; padding:10px; width:180px; text-align:center;">
+            <h3><%= movie.Title %></h3>
+            <p>Year: <%= movie.Year %></p>
+            <% if (movie.Poster && movie.Poster !== "N/A") { %>
+              <img src="<%= movie.Poster %>" alt="<%= movie.Title %> Poster" width="150">
+            <% } else { %>
+              <p>No Poster Available</p>
+            <% } %>
+          </div>
+        <% }) %>
+      </div>
+    <% } else if (!error) { %>
+      <p>No movies found.</p>
+    <% } %>
+
+    <br><a href="/">Back to Home</a>
+    <%- include("./partials/footer.ejs") %>
+  </body>
+</html>
